@@ -28,26 +28,7 @@ export class App implements OnInit{
   editTaskError: string = '';
   deleteTaskError: string = '';
 
-  tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Learn Angular',
-      description: 'Study components and data binding.',
-      isCompleted: false,
-      priority: 1,
-      dueDate: null,
-      createdAt: new Date().toISOString()
-    },
-    {
-      id: 2,
-      title: 'Practice TypeScript',
-      description: 'Learn interfaces and objects.',
-      isCompleted: false,
-      priority: 2,
-      dueDate: null,
-      createdAt: new Date().toISOString()
-    }
-  ];
+  tasks: Task[] = [];
 
   // ************************|| Methods ||************************
   addTask(): void {
