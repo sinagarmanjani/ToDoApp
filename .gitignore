@@ -1,0 +1,32 @@
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# JetBrains Rider
+.idea/
+
+# Angular / Node.js
+**/node_modules/
+**/.angular/
+**/dist/
+**/coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/secrets.json
+
+# Local databases
+*.mdf
+*.ldf
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db

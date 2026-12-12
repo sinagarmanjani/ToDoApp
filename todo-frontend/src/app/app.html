@@ -1,0 +1,132 @@
+
+
+<div class="container">
+
+<!--*******************  ERROR HANDLING  *******************-->
+<!--  @if (errorMessage) {-->
+<!--    <div class="error-message">-->
+<!--      {{ errorMessage }}-->
+<!--    </div>-->
+<!--  }-->
+
+  <header>
+    <h1>To Do App</h1>
+    <p>Manage your daily tasks easily.</p>
+  </header>
+
+  <section class="task-form">
+    <h2>Add a New Task</h2>
+
+    <input type="text" placeholder="Task title" [(ngModel)]="newTaskTitle">
+    @if (addTaskError) {
+      <div class="error-message">
+        {{ addTaskError }}
+      </div>
+    }
+
+    <textarea placeholder="Task description" [(ngModel)]="newTaskDescription"></textarea>
+
+    <button (click)="addTask()">Add Task</button>
+  </section>
+
+  <section class="sort-box">
+  <div class="sort-section">
+    <label for="sortBy">Sort by:</label>
+
+    <select id="sortBy" [(ngModel)]="sortBy">
+      <option value="default">Default</option>
+      <option value="priority-asc">Priority: Low to High</option>
+      <option value="priority-desc">Priority: High to Low</option>
+    </select>
+  </div>
+  <div class="filter-section">
+    <label for="completionFilter">Status:</label>
+
+    <select id="completionFilter" [(ngModel)]="completionFilter">
+      <option value="all">All Tasks</option>
+      <option value="completed">Completed</option>
+      <option value="uncompleted">Uncompleted</option>
+    </select>
+  </div>
+  </section>
+
+<!--  <h2>Debug Test</h2>-->
+
+<!--  <p>Tasks count: {{ tasks.length }}</p>-->
+
+<!--  @for (task of tasks; track task.id) {-->
+<!--    <p>{{ task.title }}</p>-->
+<!--  }-->
+
+  <section class="task-list">
+    <h2>My Tasks</h2>
+
+    @for (task of filteredTasks; track task.id) {
+      <div class="task" [class.completed]="task.isCompleted">
+        <div>
+          <h3>{{ task.title }}</h3>
+          <p>{{ task.description }}</p>
+          @if (task.dueDate) {
+            <span>Due Date: {{ task.dueDate | date:'mediumDate' }}</span>
+          }
+          <span>Priority: {{ task.priority === 1 ? 'Low' : task.priority === 2 ? 'Medium' : 'High'}}</span>
+
+        </div>
+        <div class="button-box">
+          <button class="delete-button" (click)="deleteTask(task.id)">Delete</button>
+          <button class="edit-button" (click)="editTask(task)">Edit</button>
+        </div>
+
+      </div>
+    }
+
+
+  </section>
+
+  @if (editingTask) {
+
+    <div class="modal-overlay">
+
+      <div class="modal">
+        <h2>Edit Task</h2>
+
+        <label>Title</label>
+        <input type="text" [(ngModel)]="editingTask.title">
+
+        <label>Description</label>
+        <textarea [(ngModel)]="editingTask.description"></textarea>
+
+        <label>Priority</label>
+        <select [(ngModel)]="editingTask.priority">
+          <option [ngValue]="1">Low</option>
+          <option [ngValue]="2">Medium</option>
+          <option [ngValue]="3">High</option>
+        </select>
+
+        <label>Due Date</label>
+        <input type="date" [(ngModel)]="editingTask.dueDate">
+
+        <label class="completed-label">
+          Completed
+          <input class="isCompleted-checkbox" type="checkbox" [(ngModel)]="editingTask.isCompleted">
+        </label>
+
+        <div class="modal-buttons">
+          <button (click)="saveTask()">Save Changes</button>
+          <button class="delete-button" (click)="cancelEdit()">Cancel</button>
+        </div>
+        @if (editTaskError) {
+          <div class="error-message edit-task-error">
+            {{ editTaskError }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (deleteTaskError) {
+    <div class="toast-error">
+      {{ deleteTaskError }}
+    </div>
+  }
+</div>
